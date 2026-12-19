@@ -9,8 +9,8 @@ declare(strict_types=1);
  */
 return [
     'db' => [
-        // Na Hostinger, geralmente 'localhost' ou '127.0.0.1' (confirme no hPanel > Bancos de Dados)
-        'host' => 'localhost',
+        // Informe o servidor MySQL exibido no painel da hospedagem (ex.: na KingHost, 'mysql.seudominio.com.br' ou 'localhost')
+        'host' => 'SEU_HOST_MYSQL',
         'port' => 3306,
         'database' => 'NOME_DO_BANCO_BETA',
         'username' => 'USUARIO_EXCLUSIVO_BETA',

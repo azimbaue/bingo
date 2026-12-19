@@ -6,10 +6,15 @@
 # Cache e dados temporários gerados no servidor
 /storage/cache/
 
-# Pacotes de publicação e arquivos compactados locais
+# Pacotes de publicação, backups e arquivos compactados locais
 *.zip
 *.rar
+*.bak
+*.sql.gz
 /Bingando_Beta_FTP/
+
+# Matriz de ícone não usada diretamente na web (preservada apenas no disco local)
+/public/img/Bingando_Icone_Oficial.png
 
 # Arquivos temporários e logs locais
 *.log
