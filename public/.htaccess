@@ -1,0 +1,62 @@
+# Proteções e cabeçalhos para hospedagem compartilhada Apache/LiteSpeed (ex.: Hostinger)
+Options -Indexes
+
+# Bloqueia acesso direto a parciais internos da pasta pública
+<FilesMatch "^_(bootstrap|brand)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Defesa adicional: impede leitura pela web de arquivos sensíveis caso sejam enviados por engano
+<FilesMatch "\.(sql|env|log|ini|bak|md|zip|sh|example\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^\.(?!well-known)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Tipos MIME para PWA e imagens WebP
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddType image/webp .webp
+</IfModule>
+
+# Garante que atualizações do Service Worker sejam detectadas rapidamente
+<Files "sw.js">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, must-revalidate"
+    </IfModule>
+</Files>
+
+# Cabeçalhos básicos de segurança
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "no-referrer"
+</IfModule>
+
+# Redirecionamento HTTPS (opcional — prefira ativar "Forçar HTTPS" no hPanel da Hostinger)
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

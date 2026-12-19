@@ -1,0 +1,18 @@
+# Configurações privadas com credenciais do banco e Instagram
+/config/config.php
+.env
+.env.*
+
+# Cache e dados temporários gerados no servidor
+/storage/cache/
+
+# Pacotes de publicação e arquivos compactados locais
+*.zip
+*.rar
+/Bingando_Beta_FTP/
+
+# Arquivos temporários e logs locais
+*.log
+.DS_Store
+Thumbs.db
+/.phpunit.cache/

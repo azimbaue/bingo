@@ -1,0 +1,26 @@
+{
+  "name": "Bingando — Diversão em família",
+  "short_name": "Bingando",
+  "description": "Bingo recreativo de 75 bolas para jogar em família no celular sem internet ou em salas online.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "background_color": "#14101E",
+  "theme_color": "#14101E",
+  "icons": [
+    {
+      "src": "img/Bingando_Icone_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/Bingando_Icone_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
